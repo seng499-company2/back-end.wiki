@@ -15,7 +15,7 @@ To work with DRF, we also need to add a `serializers.py` file to this to seriali
 # Patterns
 Here are some [design philosophies](https://docs.djangoproject.com/en/4.0/misc/design-philosophies/) that Django has used when creating the framework. 
 
-## "fat models, thin views"
+## Fat models, thin views
 All business logic belongs in the "models", where "models" means models, managers and querysets. You should not put any domain logic in your views. This means that models should encapsulate all aspects of an object which is known as a the [Active Record](https://www.martinfowler.com/eaaCatalog/activeRecord.html) pattern. 
 
 ## Low Coupling and High Cohesion
