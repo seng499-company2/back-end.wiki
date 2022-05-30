@@ -21,10 +21,16 @@ All business logic belongs in the "models", where "models" means models, manager
 ## Low Coupling and High Cohesion
 The various layers described above shouldn't know about each other. For example, the database layer should know nothing about the view system. This means that when a change happens to say A, it allows B to change so that they are both the same (cohesive) rather than when A is changed, we also have to change B's behaviour (coupled). 
 
+## DRY
+Don't repeat yourself
 
 # Tips
-Don't put any domain logic into your views / serializers. 
+Here is a good [blog post](https://profil-software.com/blog/development/10-things-you-need-know-effectively-use-django-rest-framework/) that highlights some good tips for effectively developing in Django. If you don't want to read it all, here are some main points that apply for our application. 
 
-When creating an API view, use class-based APIView as it provides a better separate of the HTTP methods. 
+Don't put any domain logic into your views/serializers. Again goes with the pattern above. 
 
+## Creating API Views
 
+When creating an API view, use class-based API view as it provides a better separate of the HTTP methods. [source](https://www.django-rest-framework.org/tutorial/3-class-based-views/)
+
+If you are creating a view that will be doing more than now thing, you should utilize the DRF Viewset. By utilizing the Generic Views and View Sets, DRF will implement various actions for you for your models. For example ModelViewSet will provide .list(), .retrieve(), .create(), .update(), .partial_update(), and .destroy() actions for you.  
