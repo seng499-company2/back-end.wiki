@@ -18,7 +18,7 @@ This doc will break down what to do in each file to create an API endpoint.
 
 # Models.py
 
-```
+```python
 from django.db import models
 
 class World(models.Model):
