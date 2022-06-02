@@ -18,7 +18,7 @@ This doc will break down what to do in each file to create an API endpoint.
 
 # Models.py
 
-`
+```
 from django.db import models
 
 class World(models.Model):
@@ -28,7 +28,7 @@ class World(models.Model):
 
     def __str__(self):
         return self.name
-`
+```
 
 # Serializers.py
 
