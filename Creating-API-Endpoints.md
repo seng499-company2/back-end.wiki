@@ -20,19 +20,36 @@ This doc will break down what to do in each file to create an API endpoint.
 A model is the source of information about your data. It contains the fields and behaviours of the data you are storing in the database. Generally, each model maps to a single database table. 
 
 Each attribute of the model represents a database field. 
-The first step is creating your model. This will be converted into 
+The first step is creating your model.
 
 ```python
 from django.db import models
 
 class World(models.Model):
-    """World object"""
     name = models.CharField(max_length=255)
     population = models.IntegerField()
 
     def __str__(self):
         return self.name
 ```
+This will create a World table in your database that has an id field, name char field, and population int field. 
+
+
+### __str__()
+This method returns a string representation of any object. It is what Django will use whenever a model instance needs to be displayed as a string, like in the admin interface described below. It is recommended to always define this method since the default method is not useful.  
+
+## Generating SQL Script
+Once the model is created, we need to create the script to create this table within our database. To do this run the command:
+```
+docker-compose exec web python manage.py makemigrations
+```
+This will create a file within the `migrations`folder that contains the script to apply this model to the database. 
+
+Since we now have the script, apply it to the db. 
+```
+docker-compose exec web python manage.py migrate
+```
+Now the world table will appear within your database. 
 
 # Admin.py
 
@@ -55,6 +72,22 @@ admin.site.register(World)
 Here we registered the World model within the admin page. 
 
 # Serializers.py
+A serializer allows complex data like querysets and model instances to be converted into native Python which than can be easily converted into JSON or other content types. They also allow for deserialization, which allows parsed data to be converted back into complex types, after first validating the incoming data. 
+
+To allow our serializer to map closely to our Django model, we want to the DRF `ModelSerializer` class. It will automatically create a serializer with fields that correspond to the model fields. It will also do the following:
+* automatically generate validators for the serializer
+* include default implementations of .create() and .update()
+
+```python
+from rest_framework import serializers
+from .models import World
+
+class WorldSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = World
+        fields = ['id', 'name', 'population']
+```
+Here we are specify the model and its' fields that we want to be serialized.
 
 # Views.py
 
