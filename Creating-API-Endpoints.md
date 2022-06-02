@@ -28,7 +28,8 @@ class HelloWorldConfig(AppConfig):
     default_auto_field = 'django.db.models.AutoField'
     name = 'hello_world'
 ```
-This configuration indicates that we have an app named hello_world and we have a default primary key for our models if no primary key is given. If you would prefer to provide your own primary key for the models, when creating a field in your model define it with `primary_key=True`. 
+This configuration indicates that we have an app named hello_world. This is the app name that we have added to the project's settings file.
+We also have configured a default primary key for our models if no primary key is given. If you would prefer to provide your own primary key for the models, see the [models.py](#models.py) section. 
 
 
 # Models.py
