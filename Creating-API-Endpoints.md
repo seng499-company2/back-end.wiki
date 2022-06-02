@@ -14,6 +14,8 @@ This will create the following under the app name directory:
 
 To work with DRF, we also need to add a `serializers.py` file to this to serialize/de-serialize our data instances and `urls.py` to indicate the urls for our endpoints. 
 
+Also make sure to add the app name to the project's `INSTALLED_APPS` list in its settings file.  
+
 This doc will break down what to do in each file to create an API endpoint. 
 
 # Models.py
