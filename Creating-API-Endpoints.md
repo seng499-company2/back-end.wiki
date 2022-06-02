@@ -18,6 +18,19 @@ Also make sure to add the app name to the project's `INSTALLED_APPS` list in its
 
 This doc will break down what to do in each file to create an API endpoint. 
 
+# Apps.py
+This is the configuration file for your application. 
+
+```python
+from django.apps import AppConfig
+
+class HelloWorldConfig(AppConfig):
+    default_auto_field = 'django.db.models.AutoField'
+    name = 'hello_world'
+```
+This configuration indicates that we have an app named hello_world and we have a default primary key for our models if no primary key is given. If you would prefer to provide your own primary key for the models, when creating a field in your model define it with `primary_key=True`. 
+
+
 # Models.py
 A model is the source of information about your data. It contains the fields and behaviours of the data you are storing in the database. Generally, each model maps to a single database table. 
 
@@ -34,7 +47,9 @@ class World(models.Model):
     def __str__(self):
         return self.name
 ```
-This will create a World table in your database that has an id field, name char field, and population int field. 
+This will create a World table in your database that has an id field, name char field, and population int field. If we want to set the primary key here, we would add the primary key argument to field, `(primary_key=True)`
+
+E.g. id = models.AutoField(primary_key=True)`
 
 
 ### __str__()
