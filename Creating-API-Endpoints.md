@@ -17,6 +17,9 @@ To work with DRF, we also need to add a `serializers.py` file to this to seriali
 This doc will break down what to do in each file to create an API endpoint. 
 
 # Models.py
+A model is the source of information about your data. It contains the fields and behaviours of the data you are storing in the database. Generally, each model maps to a single database table. 
+
+Each attribute of the model represents a database field. 
 The first step is creating your model. This will be converted into 
 
 ```python
@@ -41,7 +44,7 @@ docker-compose exec web python manage.py createsuperuser --email admin@example.c
 ```
 It will ask you to set a password. This will be used to login into your app as admin later on. 
 
-Next decide what application models should be editable in the admin interface. For these models, you need to register with the admin. To do this, ddd your model to admin.py, so it can be access from the admin page. 
+Next decide what application models should be editable in the admin interface. For these models, you need to register with the admin. To do this, add your model to admin.py, so it can be access from the admin page. 
 
 ```python
 from django.contrib import admin
