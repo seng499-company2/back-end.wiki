@@ -14,3 +14,31 @@ This will create the following under the app name directory:
 
 To work with DRF, we also need to add a `serializers.py` file to this to serialize/de-serialize our data instances and `urls.py` to indicate the urls for our endpoints. 
 
+This doc will break down what to do in each file to create an API endpoint. 
+
+# Models.py
+
+`
+from django.db import models
+
+class World(models.Model):
+    """World object"""
+    name = models.CharField(max_length=255)
+    population = models.IntegerField()
+
+    def __str__(self):
+        return self.name
+`
+
+# Serializers.py
+
+# Views.py
+
+# Urls.py
+
+# Admin.py
+
+# Tests.py
+
+# Apps.py 
+
