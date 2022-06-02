@@ -1,4 +1,4 @@
-Here are the steps to creating a new API Endpoint. First we need to create a new app. 
+Here are the steps to creating a new API Endpoint. This code can be found within the tutorial branch of this repo. 
 
 # Creating a new app
 To create a new app within the project, use the command
@@ -17,6 +17,7 @@ To work with DRF, we also need to add a `serializers.py` file to this to seriali
 This doc will break down what to do in each file to create an API endpoint. 
 
 # Models.py
+The first step is creating your model. This will be converted into 
 
 ```python
 from django.db import models
@@ -30,13 +31,31 @@ class World(models.Model):
         return self.name
 ```
 
+# Admin.py
+
+When developing a Django application, it will automatically create an admin interface where you can manage the content on the site. It can be reached by an admin endpoint (`/admin/`) which allows you view your data and modify it as needed. 
+
+To access this interface, we first need to create an admin user in our database. This can be done with the command:
+```
+docker-compose exec web python manage.py createsuperuser --email admin@example.com --username admin
+```
+It will ask you to set a password. This will be used to login into your app as admin later on. 
+
+Next decide what application models should be editable in the admin interface. For these models, you need to register with the admin. To do this, ddd your model to admin.py, so it can be access from the admin page. 
+
+```python
+from django.contrib import admin
+from .models import World
+
+admin.site.register(World)
+```
+Here we registered the World model within the admin page. 
+
 # Serializers.py
 
 # Views.py
 
 # Urls.py
-
-# Admin.py
 
 # Tests.py
 
