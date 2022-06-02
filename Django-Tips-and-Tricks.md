@@ -20,3 +20,22 @@ Don't put any domain logic into your views/serializers. Again goes with the patt
 When creating an API view, use class-based API view as it provides a better separate of the HTTP methods. [source](https://www.django-rest-framework.org/tutorial/3-class-based-views/)
 
 If you are creating a view that will be doing more than now thing, you should utilize the DRF Viewset. By utilizing the Generic Views and View Sets, DRF will implement various actions for you for your models. For example ModelViewSet will provide .list(), .retrieve(), .create(), .update(), .partial_update(), and .destroy() actions for you.  
+
+## Model Relationships
+If you need to create a relationship with a model that hasn't been defined yet, just use the name of the model rather than the model object itself. [source](https://docs.djangoproject.com/en/4.0/ref/models/fields/#lazy-relationships)
+
+Ex.
+```python
+from django.db import models
+
+class Car(models.Model):
+    manufacturer = models.ForeignKey(
+        'Manufacturer',
+        on_delete=models.CASCADE,
+    )
+    # ...
+
+class Manufacturer(models.Model):
+    # ...
+    pass
+```
