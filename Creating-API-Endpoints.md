@@ -107,11 +107,45 @@ class WorldSerializer(serializers.ModelSerializer):
 ```
 Here we are specify the model and its' fields that we want to be serialized.
 
+### Create() and Update()
+Create() creates and returns a new instance of the object given valid data and update() updates and return an existing object given valid data.
+
 # Views.py
+Views encapsulate the logic for processing a request and returning a response. 
+There are many ways to write views and DRF provides many different methods based on speed and extensibility. A good overview of the difference ways can be found [here](https://medium.com/analytics-vidhya/django-rest-framework-views-generic-views-viewsets-simplified-ff997ea3205f)
+
+To get the most functionality with least amount of code, it is recommended to use ViewSets, It defines 6 common read-write actions and provides a simple way to register all URL configurations. 
+
+```python
+from rest_framework import viewsets
+from .serializers import WorldSerializer
+from .models import World
+ 
+class WorldViewSet(viewsets.ModelViewSet):
+    queryset = World.objects.all()
+    serializer_class = WorldSerializer
+```
+By using ModelViewSet class, we get the implementation for various actions. These actions are .list(), .retrieve(), .create(), .update(), .partial_update(), and .destroy().
+
+With these 6 actions, it opens up an `worlds/{pk}` endpoint for our REST API methods. Here are some useful examples:
+* list (GET /worlds/)- list info about some/all worlds
+* create(POST /worlds/) - add info about a new world
+* retrieve (GET /worlds/{pk}) - get info about a particular world
+* update (PUT /world/{pk}) - update info about a particular world
+* partial_update(PATCH /worlds/{pk}) - update info (without validating all fields) about a particular world
+* destroy (DELETE /worlds/{pk}) - delete info about a particular worlds
+
+
+### Additional Actions
+If we would like to add more actions to our ViewSet, we can use the `@action()` operator to define another method. See [DRF action documentation](https://www.django-rest-framework.org/api-guide/viewsets/#marking-extra-actions-for-routing) for an example along with more information. 
+
+However if you find you'd rather have more control over your views, there are two alternatives. 
+1. If you would prefer to implement specific use cases, use class-based Views with [APIView](https://www.django-rest-framework.org/api-guide/views/#class-based-views). 
+2. If you would prefer having some actions implemented but not all of the ones provided by ViewSets use [Generic views and Mixins](https://www.django-rest-framework.org/api-guide/generic-views/) to select the actions you want. 
+
+Please note that each view has a different way of implementing URLs. 
 
 # Urls.py
+Urls 
 
 # Tests.py
-
-# Apps.py 
-
