@@ -106,7 +106,7 @@ class WorldSerializer(serializers.ModelSerializer):
 Here we are specify the model and its' fields that we want to be serialized.
 
 ### Create() and Update()
-Create() creates and returns a new instance of the object given valid data and update() updates and return an existing object given valid data.
+Create() creates and returns a new instance of the object given valid data and update() updates and returns an existing object given valid data.
 
 # Views.py
 Views encapsulate the logic for processing a request and returning a response. 
