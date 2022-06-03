@@ -178,7 +178,9 @@ Here we have defined two paths, one for our admin site and another with contains
 # Test.py
 Now let's test our API to make sure it is working. 
 
-We first need to create our API client to mock all of the HTTP request methods.
+We first need to create our API client to setup all of the HTTP request methods. We are also going to add some data within our database to use for testing through the `setup()` and `create_world()` methods. 
+
+With everything in place, we can create our `GetWorldTest`. 
 
 ```python
 from django.urls import reverse
@@ -214,6 +216,8 @@ class GetWorldsTest(BaseViewTest):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
 ```
 
+The `GetWordTest` class contains all the tests for the /worlds/ endpoint. In this case, we have the method `test_get_all_world` to test the `get /api/v1/worlds/` endpoint. We first specify the url that the client wants to hit using Django's reverse method. It uses the queryset attribute of the ViewSet to figure out `world-list` name. See [DRF Router Documentation](https://www.django-rest-framework.org/api-guide/routers/#usage) to find out the URL patterns created. Using the URL, we call get on our client to receive a response. We then use assertEqual to make sure that the response matches the data pulled from our database. 
+
 Run test with this command
 ```
 docker-compose run web python manage.py test
@@ -224,7 +228,7 @@ It will create the necessary containers and run the test we've created.
 
 Now we should have all of our components within the application. To test the application run
 ```
- docker-compose up --build
+docker-compose up --build
 ``` 
 Go to `http://0.0.0.0:8000/api/v1/worlds/` to see our endpoint. Here you can also see that we can create a new world through the `post` button. We are also able to view a specific world by appending the primary key to the url like `http://0.0.0.0:8000/api/v1/worlds/1/`. Here we are able to see the other actions we can take such as updating through the `put` button and deleting the object through the `delete` button. 
 
