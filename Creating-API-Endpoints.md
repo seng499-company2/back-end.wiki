@@ -1,4 +1,4 @@
-Here are the steps to creating a new API Endpoint. This code can be found within the tutorial branch of this repo. 
+Here are the steps to creating a new API Endpoint. This code can be found within the `tutorial` branch of this repo. 
 
 # Creating a new app
 To create a new app within the project, use the command
@@ -12,11 +12,9 @@ This will create the following under the app name directory:
 * tests.py
 * views.py
 
-To work with DRF, we also need to add a `serializers.py` file to this to serialize/de-serialize our data instances and `urls.py` to indicate the urls for our endpoints. 
+To work with DRF, we also need to add a `serializers.py` file to this to serialize/de-serialize our data instances and `urls.py` to indicate the urls for our endpoints. Also make sure to add the app name to the project's `INSTALLED_APPS` list in its settings file.  
 
-Also make sure to add the app name to the project's `INSTALLED_APPS` list in its settings file.  
-
-This doc will break down what to do in each file to create an API endpoint. 
+Now that we have the application setup, we will break down what to do in each file to create a basic API endpoint. 
 
 # Apps.py
 This is the configuration file for your application. 
@@ -50,7 +48,7 @@ class World(models.Model):
 ```
 This will create a World table in your database that has an id field, name char field, and population int field. If we want to set the primary key here, we would add the primary key argument to field, `(primary_key=True)`
 
-E.g. id = models.AutoField(primary_key=True)`
+E.g. `id = models.AutoField(primary_key=True)`
 
 
 ### __str__()
@@ -125,6 +123,7 @@ class WorldViewSet(viewsets.ModelViewSet):
     queryset = World.objects.all()
     serializer_class = WorldSerializer
 ```
+In this viewset, we have `queryset` which is used to return objects from this view and `serializer_class` which is used to validating and deserializing input, and serializing output. We can add other [attributes](https://www.django-rest-framework.org/api-guide/generic-views/#attributes) as well. One that may be important is the `lookup_field` to specify the model field that is used to find the individual model instances, by default is it set to to 'pk'/ 
 By using ModelViewSet class, we get the implementation for various actions. These actions are .list(), .retrieve(), .create(), .update(), .partial_update(), and .destroy().
 
 With these 6 actions, it opens up an `worlds/{pk}` endpoint for our REST API methods. Here are some useful examples:
@@ -146,6 +145,42 @@ However if you find you'd rather have more control over your views, there are tw
 Please note that each view has a different way of implementing URLs. 
 
 # Urls.py
-Urls 
+Urls file defines the URL routing to Django so you can wire you view logic to a set of URLs. 
 
-# Tests.py
+```python
+from django.urls import path, include
+from rest_framework import routers
+from .views import WorldViewSet
+
+
+router = routers.SimpleRouter()
+router.register('worlds', WorldViewSet)
+
+urlpatterns = [
+    path('', include(router.urls)),
+]
+```
+
+Here are we using DRF's simple router that includes routes for all of the default actions we defined in our ViewSet above. We then register a URL prefix, in this case the word `worlds` is used for the set of routes along with the ViewSet we want to use. 
+
+One other thing we need to do, is register our URLs with the project. To do this, we need to modify our project's URL file to include the new urls. 
+```python
+from django.contrib import admin
+from django.urls import path, re_path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    re_path('api/(?P<version>(v1|v2))/', include('hello_world.urls'))
+]
+```
+Here we have defined an api path with versioning that contains all of the hello world urls we defined above. 
+
+# Wrapping Up
+
+Now we should have all of our components within the application. To test the application run
+```
+ docker-compose up --build
+``` 
+and go to `http://0.0.0.0:8000/api/v1/worlds/` to see our endpoint. Here you can also see that we can create a new world through the `post` button. We are also able to view a specific world by appending the primary key to the url like `http://0.0.0.0:8000/api/v1/worlds/1/`. Here we are able to see the other actions we can take such as updating through the `put` button and deleting the object through the `delete` button. 
+
+You can also check out the admin interface by going to `http://0.0.0.0:8000/admin/`. Here you can view all of the world data along with group and users data. 
