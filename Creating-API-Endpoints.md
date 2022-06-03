@@ -173,7 +173,52 @@ urlpatterns = [
     re_path('api/(?P<version>(v1|v2))/', include('hello_world.urls'))
 ]
 ```
-Here we have defined an api path with versioning that contains all of the hello world urls we defined above. 
+Here we have defined two paths, one for our admin site and another with contains all of the hello world urls we defined above. We use re_path for our hello world urls sicne allows for regular expression within our path. Here we need it to support our versioning because it is good practice to add versioning when creating APIs. To learn more about API versioning with DRF, checkout this [document](https://www.django-rest-framework.org/api-guide/versioning/). 
+
+# Test.py
+Now let's test our API to make sure it is working. 
+
+We first need to create our API client to mock all of the HTTP request methods.
+
+```python
+from django.urls import reverse
+from rest_framework.test import APITestCase, APIClient
+from rest_framework.views import status
+from .models import World
+from .serializers import WorldSerializer
+
+
+class BaseViewTest(APITestCase):
+    client = APIClient()
+
+    @staticmethod
+    def create_world(name="", population=0):
+        if name != "" and population != 0:
+            World.objects.create(name=name, population=population)
+
+    def setUp(self):
+        # add test data
+        self.create_world("Mars", 1)
+        self.create_world("Earth", 5)
+        self.create_world("Neptune", 23)
+
+class GetWorldsTest(BaseViewTest):
+    def test_get_all_world(self):
+        response = self.client.get(
+            reverse("world-list", kwargs={"version": "v1"})
+        )
+
+        expected = World.objects.all()
+        serialized = WorldSerializer(expected, many=True)
+        self.assertEqual(response.data, serialized.data)
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+```
+
+Run test with this command
+```
+docker-compose run web python manage.py test
+```
+It will create the necessary containers and run the test we've created. 
 
 # Wrapping Up
 
@@ -181,6 +226,6 @@ Now we should have all of our components within the application. To test the app
 ```
  docker-compose up --build
 ``` 
-and go to `http://0.0.0.0:8000/api/v1/worlds/` to see our endpoint. Here you can also see that we can create a new world through the `post` button. We are also able to view a specific world by appending the primary key to the url like `http://0.0.0.0:8000/api/v1/worlds/1/`. Here we are able to see the other actions we can take such as updating through the `put` button and deleting the object through the `delete` button. 
+Go to `http://0.0.0.0:8000/api/v1/worlds/` to see our endpoint. Here you can also see that we can create a new world through the `post` button. We are also able to view a specific world by appending the primary key to the url like `http://0.0.0.0:8000/api/v1/worlds/1/`. Here we are able to see the other actions we can take such as updating through the `put` button and deleting the object through the `delete` button. 
 
 You can also check out the admin interface by going to `http://0.0.0.0:8000/admin/`. Here you can view all of the world data along with group and users data. 
